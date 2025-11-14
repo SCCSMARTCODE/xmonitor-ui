@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Bell, Lock, Globe, Zap, Camera, Shield, ChevronRight, User, MessageSquare, Plus, Edit2, Trash2, Settings as SettingsIcon, X, MapPin, Link as LinkIcon } from 'lucide-react';
+import { Bell, Lock, Globe, Zap, Camera, Shield, ChevronRight, User, MessageSquare, Plus, Edit2, Trash2, Settings as SettingsIcon, X, MapPin, Link as LinkIcon, Phone, Mail, Users, AlertCircle } from 'lucide-react';
 import { useOutletContext } from 'react-router-dom';
 import { cameraZones } from '../../data/monitorData';
+import { emergencyOrganizations, contactPriorities, contactTypes } from '../../data/emergencyOrganizations';
 import './Settings.css';
 
 const Settings = () => {
@@ -10,6 +11,7 @@ const Settings = () => {
   const [selectedFeed, setSelectedFeed] = useState(null);
   const [showAddFeedModal, setShowAddFeedModal] = useState(false);
   const [showFeedSettingsModal, setShowFeedSettingsModal] = useState(false);
+  const [showContactModal, setShowContactModal] = useState(false);
 
   const addNewFeed = (feedData) => {
     const newFeed = {
@@ -58,6 +60,38 @@ const Settings = () => {
     addToast('Feed settings updated', 'success');
   };
 
+  const addContactToFeed = (feedId, contact) => {
+    setFeeds(prev => prev.map(f => {
+      if (f.id === feedId) {
+        return {
+          ...f,
+          settings: {
+            ...f.settings,
+            alertContacts: [...(f.settings.alertContacts || []), contact]
+          }
+        };
+      }
+      return f;
+    }));
+    addToast('Contact added successfully', 'success');
+  };
+
+  const removeContactFromFeed = (feedId, contactId) => {
+    setFeeds(prev => prev.map(f => {
+      if (f.id === feedId) {
+        return {
+          ...f,
+          settings: {
+            ...f.settings,
+            alertContacts: f.settings.alertContacts.filter(c => c.id !== contactId)
+          }
+        };
+      }
+      return f;
+    }));
+    addToast('Contact removed', 'info');
+  };
+
   return (
     <div className="settings-page">
       <div className="settings-header">
@@ -70,6 +104,16 @@ const Settings = () => {
         <Plus size={20} />
         <span>Add New Feed</span>
       </button>
+
+      {/* Add Feed Modal - Now positioned at top */}
+      {showAddFeedModal && (
+        <div className="modal-overlay modal-overlay-top">
+          <AddFeedModal 
+            onClose={() => setShowAddFeedModal(false)}
+            onSave={addNewFeed}
+          />
+        </div>
+      )}
 
       {/* Feeds List */}
       <div className="feeds-list">
@@ -168,15 +212,7 @@ const Settings = () => {
         </div>
       )}
 
-      {/* Add Feed Modal */}
-      {showAddFeedModal && (
-        <AddFeedModal 
-          onClose={() => setShowAddFeedModal(false)}
-          onSave={addNewFeed}
-        />
-      )}
-
-      {/* Feed Settings Modal */}
+      {/* Feed Settings Modal with Contact Management */}
       {showFeedSettingsModal && selectedFeed && (
         <FeedSettingsModal 
           feed={selectedFeed}
@@ -185,6 +221,20 @@ const Settings = () => {
             setSelectedFeed(null);
           }}
           onSave={updateFeedSettings}
+          onAddContact={() => setShowContactModal(true)}
+          onRemoveContact={removeContactFromFeed}
+        />
+      )}
+
+      {/* Contact Management Modal */}
+      {showContactModal && selectedFeed && (
+        <ContactManagementModal
+          feed={selectedFeed}
+          onClose={() => setShowContactModal(false)}
+          onSave={(contact) => {
+            addContactToFeed(selectedFeed.id, contact);
+            setShowContactModal(false);
+          }}
         />
       )}
 
@@ -318,10 +368,9 @@ const AddFeedModal = ({ onClose, onSave }) => {
   );
 };
 
-// Feed Settings Modal Component
-const FeedSettingsModal = ({ feed, onClose, onSave }) => {
+// Enhanced Feed Settings Modal
+const FeedSettingsModal = ({ feed, onClose, onSave, onAddContact, onRemoveContact }) => {
   const [settings, setSettings] = useState(feed.settings);
-  const [instruction, setInstruction] = useState(feed.customInstruction);
 
   const toggleNotification = (key) => {
     setSettings(prev => ({
@@ -445,6 +494,55 @@ const FeedSettingsModal = ({ feed, onClose, onSave }) => {
               </div>
             </div>
           </div>
+
+          {/* Alert Contacts Section - NEW */}
+          <div className="settings-group">
+            <h4 className="settings-group-title">
+              <Users size={18} />
+              Alert Contacts
+            </h4>
+            
+            <button className="add-contact-btn" onClick={onAddContact}>
+              <Plus size={16} />
+              <span>Add Contact</span>
+            </button>
+
+            {settings.alertContacts && settings.alertContacts.length > 0 ? (
+              <div className="contacts-list">
+                {settings.alertContacts.map((contact, idx) => (
+                  <div key={contact.id || idx} className="contact-item">
+                    <div className="contact-icon">{contact.type === 'emergency' ? '🚨' : contact.icon || '👤'}</div>
+                    <div className="contact-info">
+                      <div className="contact-name">{contact.name}</div>
+                      <div className="contact-details">
+                        {contact.phone && <span>📞 {contact.phone}</span>}
+                        {contact.email && <span>✉️ {contact.email}</span>}
+                      </div>
+                      <div className="contact-meta">
+                        <span className={`priority-badge priority-${contact.priority}`}>
+                          {contact.priority}
+                        </span>
+                        {contact.description && (
+                          <span className="contact-desc">{contact.description}</span>
+                        )}
+                      </div>
+                    </div>
+                    <button
+                      className="remove-contact-btn"
+                      onClick={() => onRemoveContact(feed.id, contact.id)}
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="empty-contacts">
+                <Users size={32} />
+                <p>No contacts added yet</p>
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="modal-footer">
@@ -454,6 +552,220 @@ const FeedSettingsModal = ({ feed, onClose, onSave }) => {
           <button className="modal-btn save" onClick={handleSave}>
             Save Settings
           </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Contact Management Modal - NEW
+const ContactManagementModal = ({ feed, onClose, onSave }) => {
+  const [activeTab, setActiveTab] = useState('personal'); // 'personal' or 'organizations'
+  const [formData, setFormData] = useState({
+    id: Date.now(),
+    type: 'personal',
+    name: '',
+    phone: '',
+    email: '',
+    priority: 'high',
+    description: '',
+    notifyConditions: 'always',
+  });
+
+  const relevantOrgs = emergencyOrganizations.filter(org => 
+    !org.relevantFor || 
+    org.relevantFor.includes('all') || 
+    org.relevantFor.some(type => feed.feedType.includes(type))
+  );
+
+  const handleAddPersonal = (e) => {
+    e.preventDefault();
+    if (!formData.name || (!formData.phone && !formData.email)) {
+      alert('Please provide name and at least one contact method');
+      return;
+    }
+    onSave({ ...formData, icon: contactTypes.find(t => t.value === formData.type)?.icon });
+  };
+
+  const handleAddOrganization = (org) => {
+    onSave({
+      id: Date.now(),
+      type: 'emergency',
+      name: org.name,
+      phone: org.emergencyLine || org.phone,
+      email: org.email,
+      priority: 'critical',
+      description: org.description,
+      category: org.category,
+      icon: '🚨',
+      notifyConditions: 'critical',
+    });
+  };
+
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="contact-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-header">
+          <h3>Add Alert Contact</h3>
+          <button className="close-modal-btn" onClick={onClose}>
+            <X size={24} />
+          </button>
+        </div>
+
+        <div className="modal-tabs">
+          <button 
+            className={`modal-tab ${activeTab === 'personal' ? 'active' : ''}`}
+            onClick={() => setActiveTab('personal')}
+          >
+            👤 Personal Contact
+          </button>
+          <button 
+            className={`modal-tab ${activeTab === 'organizations' ? 'active' : ''}`}
+            onClick={() => setActiveTab('organizations')}
+          >
+            🚨 Emergency Organizations
+          </button>
+        </div>
+
+        <div className="modal-body">
+          {activeTab === 'personal' ? (
+            <form onSubmit={handleAddPersonal}>
+              <div className="form-group">
+                <label className="form-label">Contact Type</label>
+                <select
+                  className="form-select"
+                  value={formData.type}
+                  onChange={(e) => setFormData({ ...formData, type: e.target.value })}
+                >
+                  {contactTypes.filter(t => t.value !== 'emergency').map(type => (
+                    <option key={type.value} value={type.value}>
+                      {type.icon} {type.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="form-group">
+                <label className="form-label">Name *</label>
+                <input
+                  type="text"
+                  className="form-input"
+                  placeholder="e.g., John Doe"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  required
+                />
+              </div>
+
+              <div className="form-row">
+                <div className="form-group">
+                  <label className="form-label">Phone Number</label>
+                  <div className="input-with-icon">
+                    <Phone size={18} />
+                    <input
+                      type="tel"
+                      className="form-input"
+                      placeholder="+234-XXX-XXXX"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    />
+                  </div>
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label">Email</label>
+                  <div className="input-with-icon">
+                    <Mail size={18} />
+                    <input
+                      type="email"
+                      className="form-input"
+                      placeholder="email@example.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label className="form-label">Priority Level</label>
+                <div className="priority-selector">
+                  {contactPriorities.map(priority => (
+                    <button
+                      key={priority.value}
+                      type="button"
+                      className={`priority-btn ${formData.priority === priority.value ? 'active' : ''}`}
+                      style={{ borderColor: priority.color }}
+                      onClick={() => setFormData({ ...formData, priority: priority.value })}
+                    >
+                      <span className="priority-dot" style={{ background: priority.color }}></span>
+                      {priority.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label className="form-label">Description / Relationship</label>
+                <textarea
+                  className="form-textarea"
+                  placeholder="e.g., Lives next door, can respond quickly"
+                  value={formData.description}
+                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                  rows={2}
+                />
+              </div>
+
+              <div className="form-group">
+                <label className="form-label">Notify When</label>
+                <select
+                  className="form-select"
+                  value={formData.notifyConditions}
+                  onChange={(e) => setFormData({ ...formData, notifyConditions: e.target.value })}
+                >
+                  <option value="always">All Alerts</option>
+                  <option value="critical">Critical Alerts Only</option>
+                  <option value="if-unavailable">If Primary Contacts Unavailable</option>
+                </select>
+              </div>
+
+              <div className="modal-footer">
+                <button type="button" className="modal-btn cancel" onClick={onClose}>
+                  Cancel
+                </button>
+                <button type="submit" className="modal-btn save">
+                  Add Contact
+                </button>
+              </div>
+            </form>
+          ) : (
+            <div className="organizations-list">
+              <div className="org-hint">
+                <AlertCircle size={16} />
+                <p>Select emergency organizations relevant to your monitoring needs. SafeX will contact them based on alert type and priority.</p>
+              </div>
+
+              {relevantOrgs.map(org => (
+                <div key={org.id} className="org-item">
+                  <div className="org-icon">🚨</div>
+                  <div className="org-info">
+                    <div className="org-name">{org.name}</div>
+                    <div className="org-details">
+                      <span>📞 {org.emergencyLine || org.phone}</span>
+                      {org.location && <span>📍 {org.location}</span>}
+                    </div>
+                    <p className="org-description">{org.description}</p>
+                  </div>
+                  <button 
+                    className="add-org-btn"
+                    onClick={() => handleAddOrganization(org)}
+                  >
+                    <Plus size={18} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>
