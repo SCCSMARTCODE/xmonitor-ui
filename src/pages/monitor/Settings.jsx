@@ -187,6 +187,12 @@ const Settings = () => {
           onSave={updateFeedSettings}
         />
       )}
+
+      {/* About */}
+      <div className="settings-footer">
+        <p className="app-version">SafeX Monitor v1.0.0</p>
+        <p className="copyright">© 2025 SafeX. All rights reserved.</p>
+      </div>
     </div>
   );
 };

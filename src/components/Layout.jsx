@@ -73,7 +73,12 @@ const Layout = () => {
 
       <footer className="footer">
         <div className="footer-content">
-          <p>&copy; 2024 SafeX. Protecting Nigeria through AI.</p>
+          <p>&copy; 2025 SafeX. Protecting 200M+ Nigerians through AI-powered emergency response.</p>
+          <div className="footer-links">
+            <a href="#privacy">Privacy</a>
+            <a href="#terms">Terms</a>
+            <a href="#contact">Contact</a>
+          </div>
         </div>
       </footer>
     </div>

@@ -82,7 +82,7 @@ safex-test-ui/
 
 ## 📄 License
 
-Copyright © 2024 SafeX. All rights reserved.
+Copyright © 2025 SafeX. All rights reserved.
 
 ---
 
