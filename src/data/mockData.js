@@ -26,7 +26,7 @@ export const responseStatus = {
 
 export const mockEmergencies = [
   {
-    id: 'EMG-2024-001',
+    id: 'EMG-2025-001',
     type: 'FIRE',
     severity: 'CRITICAL',
     status: 'EN_ROUTE',
@@ -50,7 +50,7 @@ export const mockEmergencies = [
     ],
   },
   {
-    id: 'EMG-2024-002',
+    id: 'EMG-2025-002',
     type: 'ACCIDENT',
     severity: 'HIGH',
     status: 'ON_SCENE',
@@ -74,7 +74,7 @@ export const mockEmergencies = [
     ],
   },
   {
-    id: 'EMG-2024-003',
+    id: 'EMG-2025-003',
     type: 'MEDICAL',
     severity: 'CRITICAL',
     status: 'DISPATCHED',
@@ -97,7 +97,7 @@ export const mockEmergencies = [
     ],
   },
   {
-    id: 'EMG-2024-004',
+    id: 'EMG-2025-004',
     type: 'ASSAULT',
     severity: 'HIGH',
     status: 'VERIFIED',
@@ -120,7 +120,7 @@ export const mockEmergencies = [
     ],
   },
   {
-    id: 'EMG-2024-005',
+    id: 'EMG-2025-005',
     type: 'FIRE',
     severity: 'MEDIUM',
     status: 'RESOLVED',
