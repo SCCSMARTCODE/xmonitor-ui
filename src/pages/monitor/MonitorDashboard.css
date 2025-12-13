@@ -12,6 +12,22 @@
   margin-bottom: 24px;
 }
 
+.global-stats {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.global-stat {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
 .dashboard-title {
   font-size: 28px;
   font-weight: 800;
@@ -59,8 +75,13 @@
 }
 
 @keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Premium Status Card */
@@ -86,8 +107,17 @@
 }
 
 @keyframes glowPulse {
-  0%, 100% { opacity: 0.5; transform: scale(1); }
-  50% { opacity: 0.8; transform: scale(1.1); }
+
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
 }
 
 .status-header {
@@ -120,8 +150,15 @@
 }
 
 @keyframes pulseRing {
-  0% { transform: scale(0.95); opacity: 1; }
-  100% { transform: scale(1.1); opacity: 0; }
+  0% {
+    transform: scale(0.95);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.1);
+    opacity: 0;
+  }
 }
 
 .status-info {
@@ -159,9 +196,21 @@
 }
 
 @keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  10%, 30% { transform: scale(1.1); }
-  20%, 40% { transform: scale(1); }
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  10%,
+  30% {
+    transform: scale(1.1);
+  }
+
+  20%,
+  40% {
+    transform: scale(1);
+  }
 }
 
 .heartbeat-text {
@@ -262,6 +311,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
+  margin-bottom: 40px;
 }
 
 .stat-card-modern {
@@ -284,10 +334,21 @@
   opacity: 0.05;
 }
 
-.stat-background.events { background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%); }
-.stat-background.calls { background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%); }
-.stat-background.sms { background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%); }
-.stat-background.detections { background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%); }
+.stat-background.events {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+}
+
+.stat-background.calls {
+  background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+}
+
+.stat-background.sms {
+  background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+}
+
+.stat-background.detections {
+  background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);
+}
 
 .stat-icon {
   width: 48px;
@@ -299,10 +360,25 @@
   margin-bottom: 16px;
 }
 
-.stat-icon.events { background: rgba(59, 130, 246, 0.15); color: #3B82F6; }
-.stat-icon.calls { background: rgba(76, 175, 80, 0.15); color: var(--color-primary); }
-.stat-icon.sms { background: rgba(255, 152, 0, 0.15); color: #FF9800; }
-.stat-icon.detections { background: rgba(156, 39, 176, 0.15); color: #9C27B0; }
+.stat-icon.events {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3B82F6;
+}
+
+.stat-icon.calls {
+  background: rgba(76, 175, 80, 0.15);
+  color: var(--color-primary);
+}
+
+.stat-icon.sms {
+  background: rgba(255, 152, 0, 0.15);
+  color: #FF9800;
+}
+
+.stat-icon.detections {
+  background: rgba(156, 39, 176, 0.15);
+  color: #9C27B0;
+}
 
 .stat-value {
   font-size: 32px;
@@ -358,9 +434,17 @@
   transition: all var(--transition-fast);
 }
 
-.activity-item-modern.warning { border-left: 3px solid var(--color-warning); }
-.activity-item-modern.success { border-left: 3px solid var(--color-success); }
-.activity-item-modern.info { border-left: 3px solid var(--color-info); }
+.activity-item-modern.warning {
+  border-left: 3px solid var(--color-warning);
+}
+
+.activity-item-modern.success {
+  border-left: 3px solid var(--color-success);
+}
+
+.activity-item-modern.info {
+  border-left: 3px solid var(--color-info);
+}
 
 .activity-icon-wrapper {
   width: 44px;
@@ -406,9 +490,20 @@
   letter-spacing: 0.5px;
 }
 
-.activity-badge.warning { background: rgba(255, 152, 0, 0.15); color: var(--color-warning); }
-.activity-badge.success { background: rgba(76, 175, 80, 0.15); color: var(--color-success); }
-.activity-badge.info { background: rgba(33, 150, 243, 0.15); color: var(--color-info); }
+.activity-badge.warning {
+  background: rgba(255, 152, 0, 0.15);
+  color: var(--color-warning);
+}
+
+.activity-badge.success {
+  background: rgba(76, 175, 80, 0.15);
+  color: var(--color-success);
+}
+
+.activity-badge.info {
+  background: rgba(33, 150, 243, 0.15);
+  color: var(--color-info);
+}
 
 @media (min-width: 768px) {
   .monitor-dashboard {
