@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
+const API_BASE_URL = 'https://api.xmonitor.ng/v1'; // Example URL || 'http://localhost:8000/api/v1';
 
 // Create axios instance
 const api = axios.create({
@@ -103,11 +103,12 @@ export const logsAPI = {
 // Analytics API
 export const analyticsAPI = {
     systemStatus: () => api.get('/analytics/system-status'),
-    quickStats: () => api.get('/analytics/quick-stats'),
-    performance: (hours = 24) => api.get('/analytics/performance', { params: { hours } }),
-    trends: (hours = 24) => api.get('/analytics/trends', { params: { hours } }),
-    activityFeed: (limit = 20) => api.get('/analytics/activity-feed', { params: { limit } }),
+    quickStats: (feedId) => api.get('/analytics/quick-stats', { params: { feed_id: feedId } }),
+    performance: (hours) => api.get('/analytics/performance', { params: { hours } }),
+    trends: (hours, feedId) => api.get('/analytics/trends', { params: { hours, feed_id: feedId } }),
+    activityFeed: (limit) => api.get('/analytics/activity-feed', { params: { limit } }),
     detections: (params) => api.get('/analytics/detections', { params }),
+    submitFeedback: (id, feedback) => api.post(`/analytics/detections/${id}/feedback`, feedback),
 };
 
 // Media API

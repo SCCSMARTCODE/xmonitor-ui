@@ -27,17 +27,17 @@ const SplashScreen = () => {
             strokeLinecap="round"
           />
         </svg>
-        
+
         <h1 className="splash-title">
-          Safe<span className="title-x">X</span>
+          <span className="logo-text-monitor">XMonitor</span>
         </h1>
         <p className="splash-tagline">Monitoring what matters — intelligently</p>
-        
+
         <div className="splash-loader">
           <div className="loader-bar"></div>
         </div>
 
-        <p className="splash-copyright">© {currentYear} SafeX Labs</p>
+        <p className="splash-copyright">&copy; {currentYear} XMonitor Labs</p>
       </div>
     </div>
   );

@@ -52,11 +52,11 @@ export const liveActivities = [
 ];
 
 export const cameraZones = [
-  { 
-    id: 1, 
-    name: 'Main Entrance', 
-    status: 'active', 
-    fps: 30, 
+  {
+    id: 1,
+    name: 'Main Entrance',
+    status: 'active',
+    fps: 30,
     detections: 3,
     feedUrl: 'rtsp://192.168.1.101/stream',
     location: 'Building A - Ground Floor',
@@ -79,11 +79,11 @@ export const cameraZones = [
       ]
     }
   },
-  { 
-    id: 2, 
-    name: 'Parking Area', 
-    status: 'active', 
-    fps: 30, 
+  {
+    id: 2,
+    name: 'Parking Area',
+    status: 'active',
+    fps: 30,
     detections: 1,
     feedUrl: 'rtsp://192.168.1.102/stream',
     location: 'Building A - Basement',
@@ -104,11 +104,11 @@ export const cameraZones = [
       alertContacts: []
     }
   },
-  { 
-    id: 3, 
-    name: 'Exam Room A', 
-    status: 'active', 
-    fps: 28, 
+  {
+    id: 3,
+    name: 'Exam Room A',
+    status: 'active',
+    fps: 28,
     detections: 0,
     feedUrl: 'rtsp://192.168.1.103/stream',
     location: 'Building B - 2nd Floor',
@@ -131,11 +131,11 @@ export const cameraZones = [
       ]
     }
   },
-  { 
-    id: 4, 
-    name: 'Farm Gate', 
-    status: 'active', 
-    fps: 25, 
+  {
+    id: 4,
+    name: 'Farm Gate',
+    status: 'active',
+    fps: 25,
     detections: 2,
     feedUrl: 'rtsp://192.168.1.104/stream',
     location: 'Farm Entrance',
@@ -258,7 +258,7 @@ export const logs = [
     timestamp: new Date(Date.now() - 5 * 60000),
     level: 'info',
     message: 'Agent connection established',
-    details: 'WebSocket connected to monitoring server at ws://monitor.safex.ng',
+    details: 'WebSocket connected to monitoring server at ws://monitor.xmonitor.ng',
   },
   {
     id: 'LOG-002',

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Outlet, NavLink, Link } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  AlertCircle, 
-  BarChart3, 
+import {
+  LayoutDashboard,
+  AlertCircle,
+  BarChart3,
   MapPin,
   Menu,
   X,
@@ -33,17 +33,17 @@ const Layout = () => {
           <div className="header-brand">
             <Shield className="brand-icon" size={32} />
             <div>
-              <h1 className="brand-title">SafeX</h1>
+              <h1 className="brand-title">XMonitor</h1>
               <p className="brand-subtitle">AI-Powered Emergency Response</p>
             </div>
           </div>
-          
+
           <Link to="/monitor" className="switch-mode-btn">
             <Activity size={16} />
             <span>Monitor</span>
           </Link>
 
-          <button 
+          <button
             className="mobile-menu-button"
             onClick={toggleMobileMenu}
             aria-label="Toggle menu"
@@ -73,7 +73,7 @@ const Layout = () => {
 
       <footer className="footer">
         <div className="footer-content">
-          <p>&copy; 2025 SafeX. Protecting 200M+ Nigerians through AI-powered emergency response.</p>
+          <p>&copy; 2025 XMonitor. Protecting 200M+ Nigerians through AI-powered emergency response.</p>
           <div className="footer-links">
             <a href="#privacy">Privacy</a>
             <a href="#terms">Terms</a>

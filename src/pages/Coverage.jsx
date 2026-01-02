@@ -7,7 +7,7 @@ const Coverage = () => {
   return (
     <div style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
       <h2>National Coverage</h2>
-      <p style={{ color: '#6B7280' }}>SafeX presence across Nigeria</p>
+      <p style={{ color: '#6B7280' }}>XMonitor presence across Nigeria</p>
     </div>
   );
 };

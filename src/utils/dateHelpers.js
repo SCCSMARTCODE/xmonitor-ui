@@ -10,5 +10,5 @@ export const formatEmergencyId = (id) => {
 
 export const getYearSuffix = () => {
   const year = getCurrentYear();
-  return `© ${year} SafeX. All rights reserved.`;
+  return `© ${year} XMonitor. All rights reserved.`;
 };

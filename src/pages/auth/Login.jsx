@@ -43,7 +43,7 @@ const Login = () => {
                 <div className="auth-header">
                     <div className="logo">
                         <div className="logo-icon">🛡️</div>
-                        <h1>SafeX</h1>
+                        <h1>XMonitor</h1>
                     </div>
                     <p className="tagline">AI-Powered Safety Monitoring</p>
                 </div>

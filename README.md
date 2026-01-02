@@ -1,6 +1,6 @@
-# SafeX Monitor - Real-Time AI Safety Platform
+# XMonitor - Real-Time AI Safety Platform
 
-SafeX is a unified, AI-powered safety monitoring platform designed to revolutionize emergency response in Nigeria through real-time detection and intelligent alerts.
+XMonitor is a unified, AI-powered safety monitoring platform designed to revolutionize emergency response in Nigeria through real-time detection and intelligent alerts.
 
 ## 🎯 Features
 
@@ -32,7 +32,7 @@ Open [http://localhost:3000](http://localhost:3000)
 ## 📁 Project Structure
 
 ```
-safex-test-ui/
+xmonitor-ui/
 ├── src/
 │   ├── components/
 │   │   ├── MonitorLayout.jsx      # Main layout with navigation
@@ -55,7 +55,7 @@ safex-test-ui/
 ## 🎨 Design System
 
 **Brand Colors:**
-- Primary: `#4CAF50` (SafeX Green)
+- Primary: `#4CAF50` (XMonitor Green)
 - Dark BG: `#0A0E1A`
 - Accent: `#66BB6A`
 
@@ -82,8 +82,8 @@ safex-test-ui/
 
 ## 📄 License
 
-Copyright © 2025 SafeX. All rights reserved.
+Copyright © 2025 XMonitor. All rights reserved.
 
 ---
 
-**SafeX - Monitoring what matters — intelligently** 🇳🇬
+**XMonitor - Monitoring what matters — intelligently** 🇳🇬

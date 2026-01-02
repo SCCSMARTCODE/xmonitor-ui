@@ -16,7 +16,7 @@ const Footer = () => {
         fontSize: '14px',
         color: 'var(--color-text-muted)'
       }}>
-        © {currentYear} SafeX. All rights reserved. | Monitoring what matters — intelligently 🇳🇬
+        &copy; {currentYear} XMonitor. All rights reserved. | Monitoring what matters — intelligently 🇳🇬
       </p>
     </footer>
   );

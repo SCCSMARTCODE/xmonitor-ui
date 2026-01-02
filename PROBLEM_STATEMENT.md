@@ -14,8 +14,8 @@ Today, response only begins after humans report an incident — meaning the syst
 With advances in computer vision, audio recognition, low-cost IoT, mobile networks, and USSD, Nigeria can now build an AI-driven national safety grid that connects citizens, responders, and devices into a single coordinated system.
 
 
-🛠️ Proposed Solution — SafeX
-SafeX is a unified, AI-powered safety platform that:
+🛠️ Proposed Solution — XMonitor
+XMonitor is a unified, AI-powered safety platform that:
 - Detects emergencies in real time from cameras, microphones, or IoT devices
 - Analyzes severity using AI models for fire, assault, crash, distress signals, etc.
 - Sends instant multi-channel alerts to agencies, first responders, and chosen contacts
@@ -23,10 +23,10 @@ SafeX is a unified, AI-powered safety platform that:
 - Allows citizens to choose who gets notified — family, neighbours, or official agencies
 
 
-SafeX turns every phone, CCTV, or simple button into an intelligent safety node — making rapid response possible for all Nigerians, not just those with smartphones or internet access.
+XMonitor turns every phone, CCTV, or simple button into an intelligent safety node — making rapid response possible for all Nigerians, not just those with smartphones or internet access.
 
 🌍 Impact
-If deployed nationally, SafeX can:
+If deployed nationally, XMonitor can:
 - Reduce emergency response delays from minutes to seconds
 - Save thousands of lives yearly through early detection
 - Rebuild trust between citizens and emergency institutions
@@ -35,7 +35,7 @@ If deployed nationally, SafeX can:
 
 
 
-🧠 Why SafeX?
+🧠 Why XMonitor?
 - Nigeria has the 7th largest mobile population, but no unified safety network
 - AI models now run efficiently on edge devices and low-power systems
 - Government and private agencies are increasingly adopting digital public infrastructure

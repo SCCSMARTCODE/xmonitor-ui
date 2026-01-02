@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { AlertTriangle, CheckCircle, X, Share2, Image as ImageIcon, Clock, MapPin, Zap, AlertCircle, Filter } from 'lucide-react';
+import { AlertTriangle, CheckCircle, X, Share2, Image as ImageIcon, Clock, MapPin, Zap, AlertCircle as AlertCircleIcon, Filter } from 'lucide-react';
 import { formatDistanceToNow, format } from 'date-fns';
 import { useOutletContext } from 'react-router-dom';
+import { useFeed } from '../../context/FeedContext';
 import { alertsAPI } from '../../services/api';
 import './Alerts.css';
 
 const Alerts = () => {
   const { addToast } = useOutletContext();
+  const { selectedFeedId } = useFeed();
   const [selectedAlert, setSelectedAlert] = useState(null);
   const [alertList, setAlertList] = useState([]);
   const [filter, setFilter] = useState('all');
@@ -20,6 +22,7 @@ const Alerts = () => {
       const params = {};
       if (filter !== 'all') params.status = filter;
       if (severityFilter !== 'all') params.severity = severityFilter;
+      if (selectedFeedId) params.feed_id = selectedFeedId;
 
       const response = await alertsAPI.list(params);
       setAlertList(response.data);
@@ -33,7 +36,7 @@ const Alerts = () => {
 
   useEffect(() => {
     fetchAlerts();
-  }, [filter, severityFilter]);
+  }, [filter, severityFilter, selectedFeedId]);
 
   const getAlertIcon = (severity) => {
     switch (severity) {

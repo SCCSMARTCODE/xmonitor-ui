@@ -1,8 +1,8 @@
-# SafeX Monitor - Backend API Specification
+# XMonitor - Backend API Specification
 
 ## 📋 Overview
 
-This document specifies the RESTful API and WebSocket endpoints required to power the SafeX Monitor frontend application. The backend should support real-time monitoring, AI-powered detection, alert management, and multi-feed coordination.
+This document specifies the RESTful API and WebSocket endpoints required to power the XMonitor frontend application. The backend should support real-time monitoring, AI-powered detection, alert management, and multi-feed coordination.
 
 **Base URL:** `https://api.safex.ng/v1`  
 **WebSocket URL:** `wss://ws.safex.ng`  
@@ -22,7 +22,7 @@ Content-Type: application/json
   "email": "john@example.com",
   "phone": "+234-XXX-XXXX",
   "password": "SecurePassword123!",
-  "organization": "SafeX Labs" // optional
+  "organization": "XMonitor Labs" // optional
 }
 
 Response: 201 Created
@@ -732,7 +732,7 @@ Content-Type: application/json
 
 {
   "to": "+234-XXX-XXXX",
-  "message": "SafeX Alert: Unauthorized access detected at Main Entrance. Alert ID: ALT-2025-001"
+  "message": "XMonitor Alert: Unauthorized access detected at Main Entrance. Alert ID: ALT-2025-001"
 }
 
 Response: 200 OK
@@ -751,7 +751,7 @@ Content-Type: application/json
 
 {
   "to": "+234-XXX-XXXX",
-  "message": "This is a SafeX security alert. Unauthorized access has been detected at your Main Entrance.",
+  "message": "This is a XMonitor security alert. Unauthorized access has been detected at your Main Entrance.",
   "alertId": "ALT-2025-001"
 }
 
@@ -984,4 +984,4 @@ For API support or questions:
 
 ---
 
-**© 2025 SafeX. All rights reserved.**
+**© 2025 XMonitor. All rights reserved.**

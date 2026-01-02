@@ -6,7 +6,7 @@ import MonitorLayout from './components/MonitorLayout';
 import MonitorDashboard from './pages/monitor/MonitorDashboard';
 import LiveMonitor from './pages/monitor/LiveMonitor';
 import Alerts from './pages/monitor/Alerts';
-import Logs from './pages/monitor/Logs';
+import History from './pages/monitor/History';
 import Settings from './pages/monitor/Settings';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
@@ -72,7 +72,7 @@ function AppContent() {
         <Route path="dashboard" element={<MonitorDashboard />} />
         <Route path="live" element={<LiveMonitor />} />
         <Route path="alerts" element={<Alerts />} />
-        <Route path="logs" element={<Logs />} />
+        <Route path="history" element={<History />} />
         <Route path="settings" element={<Settings />} />
       </Route>
 
